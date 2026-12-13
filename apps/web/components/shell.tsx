@@ -90,7 +90,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <aside className="hidden w-64 shrink-0 border-r border-line bg-surface lg:block">
         <div className="sticky top-0 flex h-screen flex-col gap-1 overflow-y-auto p-3">
-          <p className="px-3 py-2 font-display text-xl font-semibold">{t("app.name")}</p>
+          <p className="flex items-center gap-2 px-3 py-2 font-display text-xl font-semibold text-primary">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small local decoration */}
+            <img src="/wheel.png" alt="" width={32} height={32} />
+            {t("app.name")}
+          </p>
           <nav aria-label={t("nav.main")} className="flex flex-col gap-0.5">
             {NAV.map((item) => link(item))}
           </nav>

@@ -166,7 +166,8 @@ void main() {
         }
 
         Future<void> back() async {
-          await tester.tap(find.byType(BackButton));
+          await tester.tap(find.byType(BackButton).last);
+          await tester.pump(const Duration(milliseconds: 600));
           await tester.pump(const Duration(milliseconds: 600));
         }
 
@@ -177,7 +178,7 @@ void main() {
         await press(tester, tab('Panchang'));
         await idle(tester, 'panchang');
 
-        await press(tester, tab('Ask Pandit Ji'));
+        await press(tester, tab('Ask'));
         await tester.enterText(
           find.byType(TextField).last,
           'How is my career looking?',

@@ -36,7 +36,10 @@ void main() {
       final state = await pumpApp(tester, FakeBackend(), locale: locale);
       String nav(String name) => state.strings.t('nav.$name');
       for (final tab in ['kundli', 'chat', 'panchang']) {
-        await tapOn(tester, navItem(nav(tab)));
+        await tapOn(
+          tester,
+          navItem(tab == 'chat' ? state.strings.t('dash.ask') : nav(tab)),
+        );
         expect(tester.takeException(), isNull, reason: '$locale $tab');
       }
       for (final name in [
@@ -145,7 +148,7 @@ void main() {
         },
       );
       await pumpApp(tester, backend);
-      await tapOn(tester, navItem('Ask Pandit Ji'));
+      await tapOn(tester, navItem('Ask'));
       await tester.enterText(
         find.byType(TextField).last,
         'Meri shaadi kab hogi?',

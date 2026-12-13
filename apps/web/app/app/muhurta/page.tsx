@@ -23,6 +23,14 @@ import { PLACES } from "@/lib/client/places";
 
 const PURPOSES = ["vivaha", "griha_pravesha", "chaula"] as const;
 
+/** The engine's codes are S1 to S15, K1 to K14 and K30 (the new moon, the 15th of Krishna). */
+function tithiLabel(t: (key: string) => string, code: string): string {
+  const number = Number(code.slice(1));
+  if (!Number.isInteger(number) || number === 0) return code;
+  const paksha = t(code.startsWith("S") ? "panchang.shukla" : "panchang.krishna");
+  return `${paksha} ${number === 30 ? 15 : number}`;
+}
+
 export default function MuhurtaPage() {
   const { profile } = useApp();
   const { t, term, locale } = useI18n();
@@ -132,7 +140,7 @@ export default function MuhurtaPage() {
                   rows={result.windows.map((w) => [
                     formatDateTime(locale, w.start.utc, result.timezone),
                     formatDateTime(locale, w.end.utc, result.timezone),
-                    w.facts_at_midpoint.tithi,
+                    tithiLabel(t, w.facts_at_midpoint.tithi),
                     term(w.facts_at_midpoint.nakshatra),
                     term(w.facts_at_midpoint.lagna_sign),
                     w.summary.favourable,

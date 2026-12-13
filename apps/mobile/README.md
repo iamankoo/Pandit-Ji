@@ -38,6 +38,10 @@ flutter build apk --debug
 
 `test/live_backend_test.dart` drives the real screens against a running backend and local Keycloak realm. It is skipped unless its settings are given; the command is at the top of the file.
 
+## Look
+
+A night-sky and gold theme (`lib/ui/theme.dart`), taken from the artwork in the repository's `assets/`. The web app uses the same palette. Icons, launch images and the bundled artwork are generated from those files by `python scripts/brand_assets.py`; do not edit them by hand. The daily horoscope and festivals in the mock-up are not built, because the backend has no such content.
+
 ## Text
 
 All interface text comes from `packages/i18n/` (English, Hindi, Hinglish). Edit there and run `python packages/i18n/build.py`; do not edit `assets/i18n/messages.json`.

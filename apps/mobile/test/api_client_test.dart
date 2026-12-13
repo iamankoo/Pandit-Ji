@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:pandit_ji_mobile/config.dart';
 import 'package:pandit_ji_mobile/core/api_client.dart';
 import 'package:pandit_ji_mobile/core/auth.dart';
 
@@ -139,6 +141,32 @@ void main() {
     },
   );
 
+  test(
+    'sign-out gives a local http server its endpoints and leaves https to discovery',
+    () async {
+      Future<EndSessionRequest> sent(String issuer) async {
+        final plugin = _RecordingAppAuth();
+        final config = AppConfig.resolve(
+          api: issuer,
+          issuer: issuer,
+          debug: true,
+        );
+        await AppAuthGateway(config, plugin).signOut('id');
+        return plugin.ended!;
+      }
+
+      final local = await sent('http://localhost:8081/realms/pandit-ji');
+      expect(
+        local.serviceConfiguration?.endSessionEndpoint,
+        endsWith('/openid-connect/logout'),
+      );
+      expect(
+        (await sent('https://id.test/realms/pandit-ji')).serviceConfiguration,
+        isNull,
+      );
+    },
+  );
+
   group('session', () {
     Tokens expired() =>
         Tokens(access: 'old', refresh: 'r', expiresAt: DateTime(2000));
@@ -180,4 +208,17 @@ void main() {
 class _Unreachable extends FakeIdentity {
   @override
   Future<void> signOut(String? idToken) async => throw Exception('unreachable');
+}
+
+class _RecordingAppAuth implements FlutterAppAuth {
+  EndSessionRequest? ended;
+
+  @override
+  Future<EndSessionResponse> endSession(EndSessionRequest request) async {
+    ended = request;
+    return EndSessionResponse(null);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

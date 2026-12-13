@@ -9,6 +9,16 @@ import 'panchang.dart';
 
 const _purposes = ['vivaha', 'griha_pravesha', 'chaula'];
 
+/// The engine's codes are S1 to S15, K1 to K14 and K30 (the new moon, the 15th of Krishna).
+String tithiLabel(Strings strings, String code) {
+  final number = int.tryParse(code.substring(1));
+  if (number == null) return code;
+  final paksha = strings.t(
+    code.startsWith('S') ? 'panchang.shukla' : 'panchang.krishna',
+  );
+  return '$paksha ${number == 30 ? 15 : number}';
+}
+
 class MuhurtaScreen extends StatefulWidget {
   const MuhurtaScreen({super.key});
 
@@ -148,7 +158,7 @@ class _MuhurtaScreenState extends State<MuhurtaScreen> {
             title: '${strings.localDateTime(w.start)} – ${strings.time(w.end)}',
             children: [
               Facts([
-                (strings.t('panchang.tithi'), w.tithi),
+                (strings.t('panchang.tithi'), tithiLabel(strings, w.tithi)),
                 (strings.t('panchang.nakshatra'), strings.term(w.nakshatra)),
                 (strings.t('kundli.lagna'), strings.term(w.lagna)),
                 (strings.t('muhurta.favourable'), '${w.favourable}'),

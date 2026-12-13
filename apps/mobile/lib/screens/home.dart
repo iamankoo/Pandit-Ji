@@ -3,101 +3,209 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
-import '../core/places.dart';
+import '../ui/brand.dart';
+import '../ui/theme.dart';
 import '../ui/widgets.dart';
-import 'chat.dart';
-import 'life.dart';
 import 'shell.dart';
 
-class HomeScreen extends StatefulWidget {
+/// The features on the home screen, each with its own tint.
+const _tiles = [
+  ('kundli', Icons.auto_awesome_outlined, Color(0xFFB9A6F5)),
+  ('compatibility', Icons.favorite_border, Color(0xFFF59AA8)),
+  ('chat', Icons.chat_bubble_outline, Color(0xFF6FE0C0)),
+  ('reports', Icons.description_outlined, Color(0xFFF5A86B)),
+  ('panchang', Icons.calendar_today_outlined, Color(0xFF8FC2F7)),
+  ('remedies', Icons.spa_outlined, Color(0xFF9AE08A)),
+  ('muhurta', Icons.schedule, Color(0xFFF2CC7A)),
+  ('numerology', Icons.tag, Color(0xFFD7A6E8)),
+];
+
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  final _question = TextEditingController();
-
-  @override
-  void dispose() {
-    _question.dispose();
-    super.dispose();
-  }
-
-  void _ask() {
-    final question = _question.text.trim();
-    if (question.isEmpty) return;
-    _question.clear();
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => Scaffold(
-          appBar: AppBar(title: Text(context.strings.t('chat.title'))),
-          body: ChatScreen(question: question),
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
     final state = context.app;
-    final hour = DateTime.now().hour;
-    final greeting = hour < 12
-        ? 'dash.morning'
-        : hour < 17
-        ? 'dash.afternoon'
-        : 'dash.evening';
     final name = state.user?.displayName;
     final profile = state.profile;
+    final tiles = _Tiles();
+    final banner = _Banner();
     return AppPage(
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            '${strings.t(greeting)}${name == null ? '' : ', $name'}',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Section(
-          title: strings.t('chat.title'),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextField(
-              controller: _question,
-              maxLength: 2000,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => _ask(),
-              decoration: InputDecoration(
-                labelText: strings.t('chat.message'),
-                hintText: strings.t('dash.askPlaceholder'),
-                counterText: '',
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    strings.t('app.name'),
+                    style: Brand.serif.copyWith(fontSize: 34),
+                  ),
+                  Text(
+                    strings.t('home.slogan').toUpperCase(),
+                    style: TextStyle(
+                      color: Brand.muted,
+                      fontSize: 10,
+                      letterSpacing: tracking(
+                        strings.locale.materialLocale.languageCode,
+                        2,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      name == null
+                          ? strings.t('home.namasteNoName')
+                          : strings.t('home.namaste', {'name': name}),
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Muted(strings.t('home.subtitle')),
+                ],
               ),
             ),
-            const SizedBox(height: 8),
-            FilledButton(onPressed: _ask, child: Text(strings.t('dash.ask'))),
-          ],
-        ),
-        const ProfilePicker(),
-        if (profile != null)
-          _Today(key: ValueKey(profile.id), profile: profile),
-        Section(
-          title: strings.t('life.title'),
-          children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            const SizedBox(width: 12),
+            Column(
               children: [
-                for (final domain in domains)
-                  OutlinedButton(
-                    onPressed: () =>
-                        Navigator.of(context).push(domainRoute(domain)),
-                    child: Text(strings.t('domain.$domain')),
+                IconButton(
+                  onPressed: () => openDestination(context, 'notifications'),
+                  tooltip: strings.t('nav.notifications'),
+                  icon: const Icon(
+                    Icons.notifications_none,
+                    color: Brand.goldLight,
                   ),
+                ),
+                const ZodiacWheel(size: 112),
               ],
             ),
           ],
+        ),
+        const SizedBox(height: 20),
+        const ProfilePicker(),
+        if (profile == null) ...[
+          tiles,
+          banner,
+        ] else
+          _Today(
+            key: ValueKey(profile.id),
+            profile: profile,
+            middle: [tiles, banner],
+          ),
+      ],
+    );
+  }
+}
+
+class _Tiles extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // Two to a row on a phone, more when there is room for them.
+          final columns = (box.maxWidth / 170).floor().clamp(2, 4);
+          final width = (box.maxWidth - (columns - 1) * 10) / columns;
+          return Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final (name, icon, tint) in _tiles)
+                SizedBox(
+                  width: width,
+                  child: _Tile(
+                    icon: icon,
+                    tint: tint,
+                    title: strings.t('home.$name'),
+                    note: strings.t('home.${name}Note'),
+                    onTap: () => openDestination(context, name),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    required this.icon,
+    required this.tint,
+    required this.title,
+    required this.note,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color tint;
+  final String title;
+  final String note;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Color.alphaBlend(tint.withValues(alpha: 0.11), Brand.navy),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(color: tint.withValues(alpha: 0.25)),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: tint.withValues(alpha: 0.6)),
+              ),
+              child: Icon(icon, color: tint),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            Text(
+              note,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Brand.muted, fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _Banner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return Section(
+      title: strings.t('home.bannerTitle'),
+      children: [
+        Muted(strings.t('home.bannerBody')),
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton(
+            onPressed: () => openDestination(context, 'life'),
+            child: Text(strings.t('home.bannerAction')),
+          ),
         ),
       ],
     );
@@ -106,9 +214,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
 /// Today's facts from the Panchang and transit endpoints; nothing is interpreted here.
 class _Today extends StatelessWidget {
-  const _Today({super.key, required this.profile});
+  const _Today({super.key, required this.profile, required this.middle});
 
   final BirthProfile profile;
+
+  /// Shown between the Moon and the rest, so the features stay near the top.
+  final List<Widget> middle;
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +248,10 @@ class _Today extends StatelessWidget {
               );
         return (panchang, transit);
       },
+      placeholder: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: middle,
+      ),
       builder: (context, data) => _summary(context, data.$1, data.$2),
     );
   }
@@ -167,6 +282,7 @@ class _Today extends StatelessWidget {
             ]),
           ],
         ),
+        ...middle,
         Section(
           title: strings.t('dash.transit'),
           trailing: TextButton(

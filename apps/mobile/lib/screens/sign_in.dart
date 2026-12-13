@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
 import '../core/i18n.dart';
+import '../ui/brand.dart';
 import '../ui/widgets.dart';
 import 'misc.dart';
 
@@ -17,18 +18,14 @@ class SignInScreen extends StatelessWidget {
         children: [
           const LanguagePicker(),
           const SizedBox(height: 32),
-          Semantics(
-            header: true,
-            child: Text(
-              strings.t('app.name'),
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ),
+          const Center(child: BrandHeading(wheel: 148)),
+          const SizedBox(height: 24),
           Text(
             strings.t('app.tagline'),
+            textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           Text(strings.t('landing.heroBody')),
           const SizedBox(height: 24),
           if (state.error != null)

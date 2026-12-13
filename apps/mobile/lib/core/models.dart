@@ -454,7 +454,10 @@ class Numerology {
   Numerology._(Json n)
     : moolank = _number(n['moolank']),
       bhagyank = _number(n['bhagyank']),
-      nameNumber = _number(n['name_number']);
+      // Only a calculated number: without a name there is nothing to show.
+      nameNumber = (n['name_number'] as Json?)?['reduction'] == null
+          ? null
+          : _number(n['name_number']);
 
   factory Numerology.fromJson(Json j) => Numerology._(_map(j['numerology']));
 

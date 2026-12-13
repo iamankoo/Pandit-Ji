@@ -97,7 +97,7 @@ class _AppShellState extends State<AppShell> {
     final strings = context.strings;
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final title = switch (_index) {
-      0 => strings.t('app.name'),
+      0 => '',
       4 => strings.t('nav.more'),
       _ => strings.t('nav.${_tabs[_index]}'),
     };
@@ -105,12 +105,17 @@ class _AppShellState extends State<AppShell> {
         ? const _More()
         : destinations[_tabs[_index]]!.$2();
     final items = [
+      // The chat tab has a shorter label so that it fits on one line.
       for (final name in _tabs)
-        (destinations[name]!.$1, strings.t('nav.$name')),
+        (
+          destinations[name]!.$1,
+          strings.t(name == 'chat' ? 'dash.ask' : 'nav.$name'),
+        ),
       (Icons.menu, strings.t('nav.more')),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      // The home screen carries its own heading.
+      appBar: _index == 0 ? null : AppBar(title: Text(title)),
       body: wide
           ? Row(
               children: [

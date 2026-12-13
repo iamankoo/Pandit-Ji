@@ -140,8 +140,20 @@ class AppAuthGateway implements IdentityGateway {
         idTokenHint: idToken,
         postLogoutRedirectUrl: config.redirectUri,
         issuer: config.oidcIssuer,
+        // The plugin ignores the flag below on sign-out and, looking the endpoints up over a
+        // local http server, crashes the app. Giving them directly avoids the lookup.
+        serviceConfiguration: config.insecure ? _localEndpoints() : null,
         allowInsecureConnections: config.insecure,
       ),
+    );
+  }
+
+  AuthorizationServiceConfiguration _localEndpoints() {
+    final base = '${config.oidcIssuer}/protocol/openid-connect';
+    return AuthorizationServiceConfiguration(
+      authorizationEndpoint: '$base/auth',
+      tokenEndpoint: '$base/token',
+      endSessionEndpoint: '$base/logout',
     );
   }
 }

@@ -48,6 +48,20 @@ void main() {
     });
   });
 
+  // Without it the app crashes as sign-in returns from the browser; only a device shows that.
+  test('the Android sign-in return screen has the theme it needs', () {
+    final manifest = File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsStringSync();
+    final receiver = manifest.substring(
+      manifest.indexOf('RedirectUriReceiverActivity'),
+    );
+    expect(
+      receiver.substring(0, receiver.indexOf('>')),
+      contains('@style/Theme.AppCompat'),
+    );
+  });
+
   group('translations', () {
     final table = messages();
 

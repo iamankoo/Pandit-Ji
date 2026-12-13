@@ -5,6 +5,7 @@ import 'core/app_state.dart';
 import 'core/i18n.dart';
 import 'screens/shell.dart';
 import 'screens/sign_in.dart';
+import 'ui/brand.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
 
@@ -23,8 +24,7 @@ class PanditJiApp extends StatelessWidget {
         child: Builder(
           builder: (context) => MaterialApp(
             title: 'Pandit Ji',
-            theme: appTheme(Brightness.light),
-            darkTheme: appTheme(Brightness.dark),
+            theme: appTheme(),
             locale: context.strings.locale.materialLocale,
             supportedLocales: const [Locale('en'), Locale('hi')],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -55,7 +55,7 @@ class Root extends StatelessWidget {
     switch (state.status) {
       case AuthStatus.starting:
       case AuthStatus.loading:
-        return const Scaffold(body: Loading());
+        return const Scaffold(body: _Splash());
       case AuthStatus.signedOut:
         return const SignInScreen();
       case AuthStatus.failed:
@@ -73,4 +73,22 @@ class Root extends StatelessWidget {
         return AppShell(link: link);
     }
   }
+}
+
+class _Splash extends StatelessWidget {
+  const _Splash();
+
+  @override
+  Widget build(BuildContext context) => const NightSky(
+    child: SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [BrandHeading(), SizedBox(height: 32), Loading()],
+          ),
+        ),
+      ),
+    ),
+  );
 }

@@ -1088,7 +1088,7 @@ Main modules:
 
 Deliverable: polished mobile + web applications.
 
-**PHASE 19 (WEB + MOBILE APP): STATUS IMPLEMENTED, NOT CLOSED (2026-12-13).** Starting commit `fb0fe3b`. All listed modules have screens in `apps/web` and `apps/mobile`, connected to `/api/v1`, in English, Hindi and Hinglish. Open before closure: testing on a physical Android phone, a repeat of the mobile live-backend run after the connection fix, and iOS testing on a device (CI builds it unsigned only). Details and evidence: `SUMMARY.md` section 57; design: `docs/ARCHITECTURE.md` section 41.
+**PHASE 19 (WEB + MOBILE APP): STATUS IMPLEMENTED, NOT CLOSED (2026-12-13).** Starting commit `fb0fe3b`. All listed modules have screens in `apps/web` and `apps/mobile`, connected to `/api/v1`, in English, Hindi and Hinglish. Tested on a physical Android phone on 2026-12-13; open before closure: the owner's review and iOS testing on a device (CI builds it unsigned only). Details and evidence: `SUMMARY.md` section 57; design: `docs/ARCHITECTURE.md` section 41.
 
 ## Phase 20 — Voice + Personalization
 

@@ -18,7 +18,11 @@ export default function LandingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-display text-xl font-semibold">{t("app.name")}</p>
+        <p className="flex items-center gap-2 font-display text-xl font-semibold text-primary">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small local decoration */}
+          <img src="/wheel.png" alt="" width={40} height={40} />
+          {t("app.name")}
+        </p>
         <div className="flex flex-wrap items-center gap-2">
           <LanguageSelect compact persist={false} />
           <a href="/api/auth/login" className={buttonClass("secondary")}>

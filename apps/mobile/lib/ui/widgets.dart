@@ -4,6 +4,7 @@ import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import 'theme.dart';
 
 /// A scrolling page: width-limited on tablets, safe around notches and the keyboard. Everything is
 /// built at once so form fields keep their values while off screen.
@@ -73,7 +74,9 @@ class Section extends StatelessWidget {
                         header: true,
                         child: Text(
                           title!,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.merge(Brand.serif),
                         ),
                       ),
                     ),
@@ -241,7 +244,11 @@ class Load<T extends Object> extends StatefulWidget {
     required this.request,
     required this.fetch,
     required this.builder,
+    this.placeholder,
   });
+
+  /// Kept below the spinner or the error, for content that does not depend on the answer.
+  final Widget? placeholder;
 
   final String request;
   final Future<T> Function() fetch;
@@ -285,9 +292,17 @@ class _LoadState<T extends Object> extends State<Load<T>> {
   @override
   Widget build(BuildContext context) {
     final error = _error;
-    if (error != null) return ErrorNotice(error: error, onRetry: _run);
     final data = _data;
-    return data == null ? const Loading() : widget.builder(context, data);
+    if (error == null && data != null) return widget.builder(context, data);
+    final state = error == null
+        ? const Loading()
+        : ErrorNotice(error: error, onRetry: _run);
+    final placeholder = widget.placeholder;
+    if (placeholder == null) return state;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [state, placeholder],
+    );
   }
 }
 

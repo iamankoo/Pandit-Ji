@@ -2,35 +2,19 @@
 
 /* Design tokens. Every colour pair below meets WCAG AA for body text. */
 :root {
-  --bg: #faf8f4;
-  --surface: #ffffff;
-  --surface-2: #f2eee6;
-  --line: #ded7ca;
-  --ink: #1f1d2b;
-  --muted: #5a5666;
-  --primary: #3d3580;
-  --primary-ink: #ffffff;
-  --accent: #9a4d0c;
-  --danger: #a3242b;
-  --ok: #1f6b45;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14131b;
-    --surface: #1d1b27;
-    --surface-2: #272533;
-    --line: #3a3749;
-    --ink: #edeaf4;
-    --muted: #b4afc4;
-    --primary: #b4abf5;
-    --primary-ink: #17151f;
-    --accent: #f0a65c;
-    --danger: #ff9a9f;
-    --ok: #7fd3a7;
-    color-scheme: dark;
-  }
+  /* Night sky and gold, taken from the artwork in assets/; the same palette as the mobile app. */
+  --bg: #030a1a;
+  --surface: #0c1429;
+  --surface-2: #15203a;
+  --line: #3d3424;
+  --ink: #f2eee3;
+  --muted: #b7bacb;
+  --primary: #f7c873;
+  --primary-ink: #231703;
+  --accent: #e8993a;
+  --danger: #ff9a9f;
+  --ok: #7fd3a7;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -51,7 +35,7 @@
   --font-display: ui-serif, Georgia, "Noto Serif", "Noto Serif Devanagari", "Nirmala UI", serif;
   --radius-card: 0.875rem;
   --radius-control: 0.625rem;
-  --shadow-card: 0 1px 2px rgb(31 29 43 / 0.06);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
 body {
@@ -64,6 +48,7 @@ body {
 h1,
 h2,
 h3 {
+  color: #ffe2a3;
   font-family: var(--font-display);
   line-height: 1.3;
 }

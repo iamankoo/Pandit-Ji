@@ -1,4 +1,4 @@
-"""Panchang, Numerology and Compatibility endpoints over the existing engines.
+"""Panchang, Muhurta, Numerology and Compatibility endpoints over the existing engines.
 
 Only what each engine supports is exposed; each response carries the engine's own methodology
 profile identifiers and typed statuses. Nothing is invented here: an unsupported profile or an
@@ -18,6 +18,7 @@ from pandit_astro_engine.compatibility.models import (
 )
 from pandit_astro_engine.compatibility.service import CompatibilityService
 from pandit_astro_engine.models import Location
+from pandit_astro_engine.muhurta import MuhurtaSearchRequest, MuhurtaService, Purpose
 from pandit_astro_engine.numerology import calculate_numerology
 from pandit_astro_engine.numerology.constants import MasterNumberPolicy, NumerologyProfileId
 from pandit_astro_engine.numerology.models import NameInput, NumerologyRequest
@@ -35,11 +36,17 @@ from pandit_server.compose.profiles import (
 )
 from pandit_server.deps import ContainerDep, SessionDep, UserDep, limited, public_limited
 from pandit_server.errors import ApiError
-from pandit_server.schemas import CompatibilityQuery, NumerologyQuery, PanchangQuery
+from pandit_server.schemas import (
+    CompatibilityQuery,
+    MuhurtaQuery,
+    NumerologyQuery,
+    PanchangQuery,
+)
 
 router = APIRouter(tags=["calculations"])
 
 _panchang_service = PanchangService()
+_muhurta_service = MuhurtaService()
 
 
 @router.post("/panchang", dependencies=[Depends(public_limited)])
@@ -60,6 +67,31 @@ def post_panchang(body: PanchangQuery, container: ContainerDep) -> dict[str, Any
         lambda: _panchang_service.daily(request).model_dump(mode="json"),
     )
     return {"versions": engines.engine_versions(), "cached": cached, "panchang": result}
+
+
+@router.post("/muhurta/search", dependencies=[Depends(limited("expensive"))])
+def post_muhurta_search(
+    body: MuhurtaQuery, user: UserDep, container: ContainerDep
+) -> dict[str, Any]:
+    """Windows in which no evaluated factor of the purpose's rule set is unfavourable. These are
+    factor facts, not a recommendation. No participant is passed, so person-specific factors come
+    back ``not_evaluable``."""
+    validate_timezone(body.timezone)
+    request = MuhurtaSearchRequest(
+        purpose=Purpose(body.purpose),
+        start_date=body.start_date,
+        days=body.days,
+        location=Location(latitude=body.latitude, longitude=body.longitude),
+        timezone=body.timezone,
+    )
+    result, cached = container.cache.get_or_compute(
+        "muhurta",
+        "public",  # depends on no user data, like the Panchang
+        request.model_dump(mode="json"),
+        engines.engine_versions(),
+        lambda: _muhurta_service.search(request).model_dump(mode="json"),
+    )
+    return {"versions": engines.engine_versions(), "cached": cached, "muhurta": result}
 
 
 @router.post("/numerology", dependencies=[Depends(limited())])

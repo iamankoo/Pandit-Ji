@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Design tokens. Every colour pair below meets WCAG AA for body text. */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-2: #f2eee6;
+  --line: #ded7ca;
+  --ink: #1f1d2b;
+  --muted: #5a5666;
+  --primary: #3d3580;
+  --primary-ink: #ffffff;
+  --accent: #9a4d0c;
+  --danger: #a3242b;
+  --ok: #1f6b45;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14131b;
+    --surface: #1d1b27;
+    --surface-2: #272533;
+    --line: #3a3749;
+    --ink: #edeaf4;
+    --muted: #b4afc4;
+    --primary: #b4abf5;
+    --primary-ink: #17151f;
+    --accent: #f0a65c;
+    --danger: #ff9a9f;
+    --ok: #7fd3a7;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI",
+    sans-serif;
+  --font-display: ui-serif, Georgia, "Noto Serif", "Noto Serif Devanagari", "Nirmala UI", serif;
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 1px 2px rgb(31 29 43 / 0.06);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.3;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

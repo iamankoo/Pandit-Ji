@@ -152,6 +152,22 @@ class PanchangQuery(_Strict):
     timezone: str = Field(min_length=1, max_length=64)
 
 
+class MuhurtaQuery(_Strict):
+    purpose: Literal["vivaha", "griha_pravesha", "chaula"]
+    start_date: dt.date
+    days: int = Field(ge=1, le=31)
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    timezone: str = Field(min_length=1, max_length=64)
+
+    @field_validator("start_date")
+    @classmethod
+    def _range(cls, value: dt.date) -> dt.date:
+        if not MIN_BIRTH_DATE <= value <= dt.date(2400, 1, 1):
+            raise ValueError("start_date is outside the supported range")
+        return value
+
+
 class NumerologyQuery(_Strict):
     profile: str | None = Field(default=None, max_length=80)  # an engine profile id; None: default
     date_of_birth: dt.date | None = None

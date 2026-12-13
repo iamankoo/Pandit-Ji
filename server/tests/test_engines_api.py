@@ -261,6 +261,28 @@ def test_panchang_is_public_cached_and_validated(client: TestClient) -> None:
     assert client.post("/api/v1/panchang", json={**body, "latitude": 200}).status_code == 422
 
 
+def test_muhurta_search_needs_auth_is_cached_and_validated(client: TestClient) -> None:
+    body = {
+        "purpose": "vivaha",
+        "start_date": "2026-02-01",
+        "days": 3,
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "timezone": "Asia/Kolkata",
+    }
+    assert client.post("/api/v1/muhurta/search", json=body).status_code == 401
+    first = client.post("/api/v1/muhurta/search", json=body, headers=auth())
+    second = client.post("/api/v1/muhurta/search", json=body, headers=auth("user-2"))
+    assert first.status_code == 200, first.text
+    assert first.json()["cached"] is False and second.json()["cached"] is True
+    result = first.json()["muhurta"]
+    assert result["purpose"] == "vivaha" and result["days"] == 3 and result["rules"]
+    assert result["notes"]  # the engine's own "no verdict" notes travel with the facts
+    for bad in ({"purpose": "business"}, {"days": 32}, {"timezone": "Nope/Zone"}):
+        response = client.post("/api/v1/muhurta/search", json={**body, **bad}, headers=auth())
+        assert response.status_code == 422, bad
+
+
 def test_numerology_profiles_and_validation(client: TestClient) -> None:
     body = {"date_of_birth": "1990-06-15", "latin_name": "Asha Rao"}
     r = client.post("/api/v1/numerology", json=body, headers=auth())

@@ -189,6 +189,15 @@ jobs:
         if: matrix.app != 'packages/ui'
         run: npm test
 
+      - name: Shared translations are in sync
+        if: matrix.app == 'apps/web'
+        run: python3 packages/i18n/build.py --check
+
+      - name: Production build
+        if: matrix.app == 'apps/web'
+        working-directory: ${{ matrix.app }}
+        run: npm run build
+
   flutter:
     name: Flutter — apps/mobile
     runs-on: ubuntu-latest
@@ -214,6 +223,28 @@ jobs:
       - name: Test
         working-directory: apps/mobile
         run: flutter test
+
+      - name: Build Android (debug)
+        working-directory: apps/mobile
+        run: flutter build apk --debug
+
+  flutter-ios:
+    name: Flutter — iOS build (unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: apps/mobile
+        run: flutter pub get
+
+      - name: Build iOS without code signing
+        working-directory: apps/mobile
+        run: flutter build ios --debug --no-codesign
 
   docker:
     name: Docker — build & compose config

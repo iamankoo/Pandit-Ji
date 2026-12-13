@@ -77,7 +77,7 @@ class ValkeyStore:
     def __init__(self, url: str) -> None:
         import redis
 
-        self._client: Any = redis.from_url(  # type: ignore[no-untyped-call]
+        self._client: Any = redis.from_url(  # type: ignore[no-untyped-call, unused-ignore]
             url, socket_connect_timeout=2, socket_timeout=2, decode_responses=True
         )
 

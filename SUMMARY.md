@@ -2248,3 +2248,25 @@ Implemented: Keycloak OIDC resource-server authentication (no passwords handled;
 Remaining limitations: (1) the real Qwen3-8B has not been run, so real-model validation and tuning the evidence budget to the model window are pending for Phase 21 (all tests use the scripted double); (2) the Keycloak identity itself is deleted by an operator, the backend deletes all application data and revokes tokens; (3) notification delivery, audio voice (speech-to-text, text-to-speech), personalization and daily insights are Phase 20; (4) MinIO and Traefik are configured but not exercised by Phase 18 (no upload or edge-routing feature); (5) the `pandit-it` Keycloak client in the realm file is test-only; (6) the product screens are Phase 19.
 
 Exact stopping point: Phase 18 is complete; Phase 19 (Pandit Ji Web + Mobile App) has NOT started. Resume by reviewing this file, then wait for the owner's explicit authorization of Phase 19. Do not begin any Phase 19, 20 or 21 work before that.
+
+## 57. Phase 19 (Web + Mobile App) - implementation (2026-12-13)
+
+**STATUS: PARTIALLY COMPLETE. Phase 19 is implemented but not closed.** Starting commit `fb0fe3b50307886f3e41039b3e5c3af28d49acdf`. Phases 20 and 21 have not started.
+
+Owner instructions given during the work: the backend services run in a GitHub Codespace, not in Docker on the laptop; the Android emulator was removed from the laptop to free disk space, and Android device testing is done on the owner's phone over USB.
+
+Implemented: web and mobile apps for onboarding, birth profiles, Kundli, AI chat, Dasha, transits, life timeline, the seven life areas (career, love, marriage, education, finance, travel, personal life), compatibility, Panchang, Muhurta, reports, numerology, remedies (a "not available" screen, since the backend has no source-verified remedy), account, memory and notifications; Keycloak sign-in with PKCE; English, Hindi and Hinglish from `packages/i18n` (505 keys). An 18+ confirmation is asked for love, marriage and chat; age is never inferred. A missing birth time is never filled in, and time-dependent results are then not requested.
+
+Backend endpoints used: `users/me` (read, change, delete), `users/me/privacy`, `users/me/export`, `birth-profiles` (and under one profile `kundli`, `dasha`, `dasha/transitions`, `transits`), `panchang`, `muhurta/search` (added), `numerology`, `compatibility`, `chat`, `reports`, `memory`, `notifications`.
+
+Defects found and fixed: (1) the Celery broker was configured only in tests; (2) the newest `redis` client broke the job library; (3) the Muhurta engine had no HTTP route; (4) the mobile app kept idle connections longer than the server does, so a write after a pause could fail with a network error.
+
+Test results (2026-12-13): server 143 passed, 0 skipped (Codespace, Python 3.12, PostgreSQL 18, Valkey, Keycloak 26), ruff and mypy clean; web 34 passed, typecheck, lint, format and production build clean, and a browser run of 51 checks against the live backend passed; mobile 29 passed and 1 skipped (the opt-in live test), analyze and format clean, Android debug APK built. CI result: recorded in the closing entry after the push.
+
+Not verified: (1) the mobile app has not run on any Android or iOS device; (2) the mobile live-backend test reached numerology, exposed defect (4), and has not been run again since the fix; (3) no language model, so chat answers and report narration were not exercised; (4) release signing, store packaging and a public deployment are not done.
+
+Other limitations: payments are not implemented; chat history is only what the current screen holds; places are chosen from a list or typed (the web app can also use the browser's location); privacy and terms text needs legal review; the UI language list in `docs/ASTROLOGY_STANDARDS.md` (English and Hindi) differs from the Phase 19 instruction (adds Hinglish) and needs the owner's confirmation.
+
+Remaining for later phases: Phase 20 (voice, speech-to-text and text-to-speech, personalization, daily insights, notification delivery); Phase 21 (real-model validation, large-scale and field validation).
+
+Exact next stopping point: test on the owner's Android phone, re-run `apps/mobile/test/live_backend_test.dart`, fix what they show, then the owner decides on closing Phase 19. Do not start Phase 20.

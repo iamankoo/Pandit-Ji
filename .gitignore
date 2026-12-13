@@ -51,3 +51,6 @@ models/
 *.onnx
 *.pt
 *.pth
+
+# Next.js generated types
+next-env.d.ts

@@ -1,0 +1,405 @@
+# key | English | Hindi | Hinglish
+app.name | Pandit Ji | पंडित जी | Pandit Ji
+app.tagline | Astrology with calculations you can inspect | गणना जिसे आप जाँच सकें, ऐसा ज्योतिष | Aisi jyotish jiski calculation aap check kar sakein
+
+common.save | Save | सहेजें | Save karein
+common.cancel | Cancel | रद्द करें | Cancel
+common.delete | Delete | हटाएँ | Delete karein
+common.edit | Edit | बदलें | Edit karein
+common.add | Add | जोड़ें | Add karein
+common.close | Close | बंद करें | Band karein
+common.back | Back | पीछे | Peeche
+common.next | Next | आगे | Aage
+common.finish | Finish | पूरा करें | Finish karein
+common.retry | Try again | फिर कोशिश करें | Dobara try karein
+common.loading | Loading… | लोड हो रहा है… | Load ho raha hai…
+common.refresh | Refresh | ताज़ा करें | Refresh karein
+common.yes | Yes | हाँ | Haan
+common.no | No | नहीं | Nahi
+common.none | None | कोई नहीं | Koi nahi
+common.date | Date | तारीख | Date
+common.time | Time | समय | Time
+common.from | From | से | Se
+common.to | To | तक | Tak
+common.show | Show | दिखाएँ | Dikhayein
+common.hide | Hide | छिपाएँ | Chhupayein
+common.details | Details | विवरण | Details
+common.confirmDelete | Delete this permanently? | क्या इसे स्थायी रूप से हटाएँ? | Kya ise hamesha ke liye delete karein?
+common.saved | Saved. | सहेज लिया गया। | Save ho gaya.
+common.notAvailable | Not available | उपलब्ध नहीं | Available nahi
+common.open | Open | खोलें | Kholein
+
+state.emptyTitle | Nothing here yet | अभी यहाँ कुछ नहीं है | Abhi yahan kuch nahi hai
+state.errorTitle | Something went wrong | कुछ गड़बड़ हो गई | Kuch gadbad ho gayi
+state.offline | You appear to be offline. | लगता है आप ऑफ़लाइन हैं। | Lagta hai aap offline hain.
+state.signedOut | Your session has ended. Please sign in again. | आपका सत्र समाप्त हो गया है। कृपया फिर साइन इन करें। | Aapka session khatam ho gaya. Please dobara sign in karein.
+error.network | Could not reach the server. Check your connection. | सर्वर से संपर्क नहीं हो पाया। अपना कनेक्शन जाँचें। | Server se connect nahi ho paya. Apna connection check karein.
+error.timeout | The server took too long to answer. | सर्वर ने जवाब देने में बहुत देर लगाई। | Server ne jawab dene mein bahut der lagayi.
+error.rateLimited | Too many requests. Please wait a moment. | बहुत अधिक अनुरोध। कृपया थोड़ी देर रुकें। | Bahut zyada requests. Thoda ruk jaayein.
+error.llmUnavailable | The language model is not available right now, so no answer can be written. Your chart calculations still work. | भाषा मॉडल अभी उपलब्ध नहीं है, इसलिए उत्तर नहीं लिखा जा सकता। कुंडली की गणनाएँ फिर भी काम करती हैं। | Language model abhi available nahi hai, isliye jawab nahi likha ja sakta. Chart calculations phir bhi kaam karti hain.
+error.generationFailed | No verified answer could be produced. Please try again. | कोई सत्यापित उत्तर नहीं बन पाया। कृपया फिर कोशिश करें। | Koi verified jawab nahi ban paya. Dobara try karein.
+error.birthTimeRequired | This needs the birth time. It is never assumed. | इसके लिए जन्म समय चाहिए। इसे कभी मान नहीं लिया जाता। | Iske liye birth time chahiye. Ise kabhi assume nahi kiya jaata.
+error.ambiguousTime | That local time happened twice because of a clock change. Choose the earlier or later one. | घड़ी बदलने के कारण वह स्थानीय समय दो बार आया। पहले वाला या बाद वाला चुनें। | Clock change ki wajah se woh local time do baar aaya. Pehle ya baad wala chunein.
+error.nonexistentTime | That local time did not exist because of a clock change. | घड़ी बदलने के कारण वह स्थानीय समय था ही नहीं। | Clock change ki wajah se woh local time tha hi nahi.
+error.invalidTimezone | Enter a valid time zone, for example Asia/Kolkata. | मान्य टाइम ज़ोन लिखें, जैसे Asia/Kolkata। | Sahi time zone likhein, jaise Asia/Kolkata.
+error.labelExists | A profile with this name already exists. | इस नाम की प्रोफ़ाइल पहले से है। | Is naam ki profile pehle se hai.
+error.profileLimit | You have reached the birth profile limit. | आप जन्म प्रोफ़ाइल की सीमा तक पहुँच गए हैं। | Aap birth profile limit tak pahunch gaye hain.
+error.versionConflict | This profile was changed elsewhere. Reload and try again. | यह प्रोफ़ाइल कहीं और बदली गई है। दोबारा लोड करके कोशिश करें। | Yeh profile kahin aur change hui hai. Reload karke try karein.
+error.consentRequired | Turn on the matching consent in Account settings first. | पहले खाता सेटिंग्स में संबंधित सहमति चालू करें। | Pehle Account settings mein related consent on karein.
+error.queueUnavailable | Background processing is unavailable right now. | बैकग्राउंड प्रोसेसिंग अभी उपलब्ध नहीं है। | Background processing abhi available nahi hai.
+error.notFound | Not found. | नहीं मिला। | Nahi mila.
+error.validation | Please check the values you entered. | कृपया भरी गई जानकारी जाँचें। | Bhari hui details check karein.
+error.generic | Something went wrong. Please try again. | कुछ गड़बड़ हुई। कृपया फिर कोशिश करें। | Kuch gadbad hui. Dobara try karein.
+error.reference | Reference: {id} | संदर्भ: {id} | Reference: {id}
+
+nav.home | Home | होम | Home
+nav.kundli | Kundli | कुंडली | Kundli
+nav.chat | Ask Pandit Ji | पंडित जी से पूछें | Pandit Ji se poochein
+nav.dasha | Dasha | दशा | Dasha
+nav.transits | Transits | गोचर | Transits
+nav.timeline | Life timeline | जीवन समयरेखा | Life timeline
+nav.life | Life areas | जीवन के क्षेत्र | Life areas
+nav.compatibility | Compatibility | गुण मिलान | Compatibility
+nav.panchang | Panchang | पंचांग | Panchang
+nav.muhurta | Muhurta | मुहूर्त | Muhurta
+nav.reports | Reports | रिपोर्ट | Reports
+nav.numerology | Numerology | अंक ज्योतिष | Numerology
+nav.remedies | Remedies | उपाय | Remedies
+nav.profiles | Birth profiles | जन्म प्रोफ़ाइल | Birth profiles
+nav.memory | Memory | स्मृति | Memory
+nav.notifications | Notifications | सूचनाएँ | Notifications
+nav.account | Account | खाता | Account
+nav.menu | Menu | मेनू | Menu
+nav.more | More | और | Aur
+nav.skip | Skip to content | मुख्य सामग्री पर जाएँ | Content par jaayein
+nav.main | Main navigation | मुख्य नेविगेशन | Main navigation
+nav.quick | Quick navigation | त्वरित नेविगेशन | Quick navigation
+
+auth.signIn | Sign in | साइन इन | Sign in
+auth.signUp | Create account | खाता बनाएँ | Account banayein
+auth.signOut | Sign out | साइन आउट | Sign out
+auth.failed | Sign-in did not complete. Please try again. | साइन इन पूरा नहीं हुआ। कृपया फिर कोशिश करें। | Sign-in complete nahi hua. Dobara try karein.
+auth.note | Sign-in and passwords are handled by Pandit Ji's own identity server. The app never sees your password. | साइन इन और पासवर्ड पंडित जी का अपना पहचान सर्वर संभालता है। ऐप आपका पासवर्ड कभी नहीं देखता। | Sign-in aur password Pandit Ji ka apna identity server handle karta hai. App aapka password kabhi nahi dekhta.
+
+lang.label | Language | भाषा | Language
+lang.hint | This sets the app's labels only. You can ask questions in English, Hindi or Hinglish at any time. | इससे केवल ऐप के लेबल बदलते हैं। आप कभी भी अंग्रेज़ी, हिन्दी या हिंग्लिश में प्रश्न पूछ सकते हैं। | Isse sirf app ke labels badalte hain. Aap kabhi bhi English, Hindi ya Hinglish mein sawaal pooch sakte hain.
+
+landing.heroTitle | Your chart, calculated openly | आपकी कुंडली, खुली गणना के साथ | Aapka chart, khuli calculation ke saath
+landing.heroBody | Kundli, Dasha, transits, Panchang and matching are calculated by a deterministic engine. Written answers are released only after they are checked against that evidence. | कुंडली, दशा, गोचर, पंचांग और मिलान की गणना एक निश्चित (deterministic) इंजन करता है। लिखित उत्तर उसी प्रमाण से जाँच के बाद ही दिखाए जाते हैं। | Kundli, Dasha, transits, Panchang aur matching ek deterministic engine calculate karta hai. Likhe hue jawab us evidence se check hone ke baad hi dikhaye jaate hain.
+landing.featuresTitle | What you can do | आप क्या कर सकते हैं | Aap kya kar sakte hain
+landing.f1.title | Kundli and divisional charts | कुंडली और वर्ग चार्ट | Kundli aur divisional charts
+landing.f1.body | Planets, houses, rashi, nakshatra and pada from your birth details. | आपके जन्म विवरण से ग्रह, भाव, राशि, नक्षत्र और पद। | Aapki birth details se planets, houses, rashi, nakshatra aur pada.
+landing.f2.title | Dasha and transits | दशा और गोचर | Dasha aur transits
+landing.f2.body | Vimshottari periods with dates, and where the planets are today. | तारीखों के साथ विंशोत्तरी दशाएँ, और आज ग्रह कहाँ हैं। | Dates ke saath Vimshottari periods, aur aaj planets kahan hain.
+landing.f3.title | Panchang and Muhurta | पंचांग और मुहूर्त | Panchang aur Muhurta
+landing.f3.body | Tithi, nakshatra, yoga, karana and day parts for your place. | आपके स्थान के लिए तिथि, नक्षत्र, योग, करण और दिन के भाग। | Aapki jagah ke liye tithi, nakshatra, yoga, karana aur din ke parts.
+landing.f4.title | Honest answers | ईमानदार उत्तर | Imaandar jawab
+landing.f4.body | When the evidence is missing or disputed, Pandit Ji says so instead of guessing. | जब प्रमाण न हो या विवादित हो, पंडित जी अनुमान लगाने के बजाय यह साफ़ बताते हैं। | Jab evidence missing ya disputed ho, Pandit Ji guess karne ke bajaye saaf bata dete hain.
+landing.pricingTitle | Pricing | मूल्य | Pricing
+landing.priceFree | First month free | पहला महीना मुफ़्त | Pehla mahina free
+landing.priceThen | Then ₹1 per mobile number for 12 hours of access | उसके बाद ₹1 प्रति मोबाइल नंबर, 12 घंटे की पहुँच के लिए | Uske baad ₹1 per mobile number, 12 ghante ke access ke liye
+landing.priceNote | No automatic renewal. Each 12-hour window is a separate payment that you start yourself. Payments are not yet enabled. | कोई स्वतः नवीनीकरण नहीं। हर 12 घंटे की अवधि का भुगतान आप स्वयं करते हैं। भुगतान अभी चालू नहीं है। | Koi auto-renewal nahi. Har 12-hour window ka payment aap khud karte hain. Payments abhi enabled nahi hain.
+legal.privacy | Privacy | गोपनीयता | Privacy
+legal.terms | Disclaimer and legal | अस्वीकरण और कानूनी जानकारी | Disclaimer aur legal
+legal.draft | This is a plain-language summary of current product rules. It is not a final legal document; legal review is still pending. | यह वर्तमान उत्पाद नियमों का सरल सारांश है। यह अंतिम कानूनी दस्तावेज़ नहीं है; कानूनी समीक्षा अभी बाकी है। | Yeh current product rules ki simple summary hai. Yeh final legal document nahi hai; legal review abhi baaki hai.
+privacy.p1 | We collect only what a feature needs. Birth date, time and place are treated as highly sensitive. | हम केवल उतनी जानकारी लेते हैं जितनी किसी सुविधा को चाहिए। जन्म तारीख, समय और स्थान को अत्यंत संवेदनशील माना जाता है। | Hum sirf utni info lete hain jitni feature ko chahiye. Birth date, time aur place ko bahut sensitive maana jaata hai.
+privacy.p2 | Your data is not used to train models without a separate, explicit consent. | अलग और स्पष्ट सहमति के बिना आपका डेटा मॉडल प्रशिक्षण में उपयोग नहीं होता। | Alag aur saaf consent ke bina aapka data model training mein use nahi hota.
+privacy.p3 | Answers are saved only if you turn memory on. Turning it off erases saved memory. | उत्तर तभी सहेजे जाते हैं जब आप स्मृति चालू करें। बंद करने पर सहेजी स्मृति मिट जाती है। | Jawab tabhi save hote hain jab aap memory on karein. Off karne par saved memory delete ho jaati hai.
+privacy.p4 | You can export your data or delete your account from Account settings. The sign-in identity itself is removed by the operator. | आप खाता सेटिंग्स से अपना डेटा निर्यात या खाता हटा सकते हैं। साइन-इन पहचान संचालक हटाता है। | Aap Account settings se data export ya account delete kar sakte hain. Sign-in identity operator hataata hai.
+terms.p1 | Astrology here is a traditional interpretation. It is not a proven prediction, a guarantee or professional advice. | यहाँ ज्योतिष पारंपरिक व्याख्या है। यह प्रमाणित भविष्यवाणी, गारंटी या पेशेवर सलाह नहीं है। | Yahan astrology traditional interpretation hai. Yeh proven prediction, guarantee ya professional advice nahi hai.
+terms.p2 | For health, money, law or relationships, speak to a qualified professional. | स्वास्थ्य, धन, कानून या रिश्तों के लिए योग्य विशेषज्ञ से बात करें। | Health, paisa, law ya relationships ke liye qualified expert se baat karein.
+terms.p3 | Lifespan and death timing are never discussed. No readings are produced about children. | आयु और मृत्यु के समय पर कभी बात नहीं की जाती। बच्चों के बारे में कोई फलादेश नहीं दिया जाता। | Lifespan aur death timing par kabhi baat nahi hoti. Bachchon ke baare mein koi reading nahi di jaati.
+
+onb.title | Set up Pandit Ji | पंडित जी सेट करें | Pandit Ji set up karein
+onb.step | Step {n} of {total} | चरण {n} / {total} | Step {n} / {total}
+onb.welcome | Welcome | स्वागत है | Swagat hai
+onb.welcomeBody | Before you begin, please read how readings work and what we store. | शुरू करने से पहले पढ़ें कि फलादेश कैसे बनते हैं और हम क्या सहेजते हैं। | Shuru karne se pehle padh lein ki readings kaise banti hain aur hum kya store karte hain.
+onb.accept | I have read and understood these points. | मैंने ये बातें पढ़ और समझ ली हैं। | Maine yeh points padh aur samajh liye hain.
+onb.about | About you | आपके बारे में | Aapke baare mein
+onb.birth | Your birth details | आपका जन्म विवरण | Aapki birth details
+onb.consent | Your choices | आपके विकल्प | Aapke choices
+onb.done | You are ready. | आप तैयार हैं। | Aap ready hain.
+
+account.title | Account settings | खाता सेटिंग्स | Account settings
+account.displayName | Display name | दिखने वाला नाम | Display name
+account.consents | Consent | सहमति | Consent
+account.memoryConsent | Save my verified answers (memory) | मेरे सत्यापित उत्तर सहेजें (स्मृति) | Mere verified jawab save karein (memory)
+account.notificationConsent | Allow notifications | सूचनाओं की अनुमति दें | Notifications allow karein
+account.analyticsConsent | Allow usage analytics | उपयोग विश्लेषण की अनुमति दें | Usage analytics allow karein
+account.memoryOffWarning | Turning memory off erases everything saved. | स्मृति बंद करने पर सहेजा हुआ सब मिट जाता है। | Memory off karne par saved sab kuch delete ho jaata hai.
+account.data | Your data | आपका डेटा | Aapka data
+account.export | Download my data | मेरा डेटा डाउनलोड करें | Mera data download karein
+account.delete | Delete account | खाता हटाएँ | Account delete karein
+account.deleteBody | This removes your profiles, charts, reports and memory, and signs you out everywhere. It cannot be undone. | इससे आपकी प्रोफ़ाइल, चार्ट, रिपोर्ट और स्मृति हट जाती हैं और आप हर जगह साइन आउट हो जाते हैं। इसे वापस नहीं लिया जा सकता। | Isse aapki profiles, charts, reports aur memory delete ho jaati hai aur aap har jagah sign out ho jaate hain. Yeh undo nahi hota.
+account.deleteConfirm | Type DELETE to confirm | पुष्टि के लिए DELETE लिखें | Confirm karne ke liye DELETE likhein
+
+profile.title | Birth profiles | जन्म प्रोफ़ाइल | Birth profiles
+profile.add | Add birth profile | जन्म प्रोफ़ाइल जोड़ें | Birth profile add karein
+profile.edit | Edit birth profile | जन्म प्रोफ़ाइल बदलें | Birth profile edit karein
+profile.none | Add a birth profile to see your chart. | अपनी कुंडली देखने के लिए जन्म प्रोफ़ाइल जोड़ें। | Chart dekhne ke liye birth profile add karein.
+profile.choose | Birth profile | जन्म प्रोफ़ाइल | Birth profile
+profile.label | Profile name | प्रोफ़ाइल का नाम | Profile ka naam
+profile.labelHint | For example: Me, or a family member | जैसे: मैं, या परिवार का कोई सदस्य | Jaise: Main, ya family member
+profile.date | Date of birth | जन्म तारीख | Date of birth
+profile.time | Time of birth | जन्म समय | Birth time
+profile.timeUnknown | I do not know the birth time | मुझे जन्म समय नहीं पता | Mujhe birth time nahi pata
+profile.precision | How accurate is this time? | यह समय कितना सटीक है? | Yeh time kitna accurate hai?
+profile.exact | Exact (from a record) | सटीक (रिकॉर्ड से) | Exact (record se)
+profile.minute | To the minute | मिनट तक सही | Minute tak sahi
+profile.approximate | Approximate | अनुमानित | Approximate
+profile.unknown | Unknown | अज्ञात | Unknown
+profile.uncertainty | Possible error in minutes (optional) | संभावित अंतर, मिनट में (वैकल्पिक) | Possible error minutes mein (optional)
+profile.timeNote | Without a birth time there is no Lagna, Kundli or Dasha. A time is never filled in for you. | जन्म समय के बिना लग्न, कुंडली या दशा नहीं बनती। समय कभी अपने आप नहीं भरा जाता। | Birth time ke bina Lagna, Kundli ya Dasha nahi banti. Time kabhi apne aap nahi bhara jaata.
+profile.place | Birthplace | जन्म स्थान | Birthplace
+profile.disambiguation | If the clock changed at that time | यदि उस समय घड़ी बदली गई थी | Agar us time clock change hui thi
+profile.strict | Ask me | मुझसे पूछें | Mujhse poochein
+profile.earlier | Use the earlier time | पहला समय लें | Pehla time lein
+profile.later | Use the later time | बाद वाला समय लें | Baad wala time lein
+
+location.city | City | शहर | City
+location.custom | Enter coordinates | निर्देशांक लिखें | Coordinates likhein
+location.latitude | Latitude | अक्षांश | Latitude
+location.longitude | Longitude | देशांतर | Longitude
+location.timezone | Time zone | टाइम ज़ोन | Time zone
+location.useCurrent | Use my current location | मेरा वर्तमान स्थान लें | Meri current location lein
+location.denied | Location permission was not given. | स्थान की अनुमति नहीं मिली। | Location permission nahi mili.
+location.place | Place | स्थान | Jagah
+
+dash.morning | Good morning | सुप्रभात | Good morning
+dash.afternoon | Good afternoon | नमस्कार | Good afternoon
+dash.evening | Good evening | शुभ संध्या | Good evening
+dash.today | Your today | आपका आज | Aapka aaj
+dash.moon | Moon | चंद्रमा | Moon
+dash.transit | Transit summary | गोचर सार | Transit summary
+dash.panchang | Panchang | पंचांग | Panchang
+dash.askPlaceholder | Type your question… | अपना प्रश्न लिखें… | Apna sawaal likhein…
+dash.ask | Ask | पूछें | Poochein
+dash.moonIn | Moon is in {sign} | चंद्रमा {sign} में है | Moon {sign} mein hai
+dash.fromNatal | {house} from your natal Moon | आपके जन्म चंद्र से {house} भाव | Aapke natal Moon se {house} house
+dash.sunrise | Sunrise | सूर्योदय | Sunrise
+dash.sunset | Sunset | सूर्यास्त | Sunset
+dash.placeNote | Panchang for {place} | {place} का पंचांग | {place} ka Panchang
+
+kundli.title | Kundli | कुंडली | Kundli
+kundli.chart | Chart | चार्ट | Chart
+kundli.chandra | Chandra (Moon) chart | चंद्र कुंडली | Chandra chart
+kundli.north | North Indian chart, house 1 at the top | उत्तर भारतीय चार्ट, पहला भाव ऊपर | North Indian chart, house 1 upar
+kundli.planets | Planet positions | ग्रह स्थिति | Planet positions
+kundli.houses | Houses | भाव | Houses
+kundli.planet | Planet | ग्रह | Planet
+kundli.sign | Rashi | राशि | Rashi
+kundli.degree | Degree | अंश | Degree
+kundli.nakshatra | Nakshatra | नक्षत्र | Nakshatra
+kundli.pada | Pada | पद | Pada
+kundli.house | House | भाव | House
+kundli.lord | Lord | स्वामी | Lord
+kundli.status | Status | अवस्था | Status
+kundli.lagna | Lagna (ascendant) | लग्न | Lagna
+kundli.birth | Birth information | जन्म जानकारी | Birth information
+kundli.method | Calculation details | गणना विवरण | Calculation details
+kundli.ayanamsa | Ayanamsa | अयनांश | Ayanamsa
+kundli.nodes | Lunar nodes | राहु-केतु गणना | Nodes
+kundli.houseSystem | House system | भाव पद्धति | House system
+kundli.ephemeris | Ephemeris | पंचांग गणित स्रोत | Ephemeris
+kundli.moshier | Analytical fallback (no ephemeris files) | विश्लेषणात्मक गणना (एफ़ेमेरिस फ़ाइल नहीं) | Analytical fallback (ephemeris files nahi)
+kundli.precision | Birth time precision | जन्म समय की सटीकता | Birth time precision
+kundli.nearBoundary | Near a boundary: a small time error could change this | सीमा के पास: समय में थोड़ा अंतर इसे बदल सकता है | Boundary ke paas: time mein thoda error ise badal sakta hai
+kundli.retrograde | Retrograde | वक्री | Retrograde
+kundli.combust | Combust | अस्त | Combust
+dignity.exalted | Exalted | उच्च | Exalted
+dignity.debilitated | Debilitated | नीच | Debilitated
+dignity.own_sign | Own sign | स्वराशि | Own sign
+dignity.neutral | Neutral | सामान्य | Neutral
+
+dasha.title | Vimshottari Dasha | विंशोत्तरी दशा | Vimshottari Dasha
+dasha.current | Running now | अभी चल रही | Abhi chal rahi
+dasha.mahadasha | Mahadasha | महादशा | Mahadasha
+dasha.antardasha | Antardasha | अंतर्दशा | Antardasha
+dasha.pratyantar | Pratyantar Dasha | प्रत्यंतर दशा | Pratyantar Dasha
+dasha.upcoming | Coming changes (next 3 years) | आने वाले बदलाव (अगले 3 साल) | Aane wale changes (agle 3 saal)
+dasha.all | All periods | सभी अवधियाँ | Saare periods
+dasha.fact | These are calculated dates. They are not predictions about events. | ये गणना की गई तारीखें हैं। ये घटनाओं की भविष्यवाणी नहीं हैं। | Yeh calculated dates hain. Yeh events ki prediction nahi hain.
+dasha.atBirth | Already running at birth | जन्म के समय से चल रही | Birth ke time se chal rahi
+
+timeline.title | Life timeline | जीवन समयरेखा | Life timeline
+timeline.body | Your Mahadasha periods in order. Open one to see its Antardashas. | आपकी महादशाएँ क्रम से। अंतर्दशा देखने के लिए खोलें। | Aapke Mahadasha periods order mein. Antardasha dekhne ke liye kholein.
+timeline.now | Now | अभी | Abhi
+
+transit.title | Transits (Gochar) | गोचर | Transits (Gochar)
+transit.raw | These are calculated positions only. No interpretation of transits for life areas is provided. | ये केवल गणना की गई स्थितियाँ हैं। जीवन क्षेत्रों के लिए गोचर की व्याख्या नहीं दी जाती। | Yeh sirf calculated positions hain. Life areas ke liye transit interpretation nahi diya jaata.
+transit.at | Positions at | स्थिति का समय | Positions at
+transit.fromMoon | House from natal Moon | जन्म चंद्र से भाव | Natal Moon se house
+transit.contacts | Sign-based contacts with your chart | आपकी कुंडली से राशि आधारित संबंध | Aapke chart se sign-based contacts
+transit.conjunction | Conjunction | युति | Conjunction
+transit.aspect | Aspect | दृष्टि | Aspect
+transit.sadeSati | Sade Sati | साढ़े साती | Sade Sati
+transit.sadeSatiOut | Saturn is not in the Sade Sati band. | शनि साढ़े साती के क्षेत्र में नहीं है। | Saturn Sade Sati band mein nahi hai.
+transit.sadeSatiIn | Saturn is in the Sade Sati band ({phase}). | शनि साढ़े साती के क्षेत्र में है ({phase})। | Saturn Sade Sati band mein hai ({phase}).
+
+panchang.title | Panchang | पंचांग | Panchang
+panchang.tithi | Tithi | तिथि | Tithi
+panchang.nakshatra | Nakshatra | नक्षत्र | Nakshatra
+panchang.yoga | Yoga | योग | Yoga
+panchang.karana | Karana | करण | Karana
+panchang.vara | Weekday (Vara) | वार | Vaar
+panchang.month | Lunar month | चंद्र मास | Lunar month
+panchang.amanta | Amanta | अमान्त | Amanta
+panchang.purnimanta | Purnimanta | पूर्णिमान्त | Purnimanta
+panchang.paksha | Paksha | पक्ष | Paksha
+panchang.shukla | Shukla | शुक्ल | Shukla
+panchang.krishna | Krishna | कृष्ण | Krishna
+panchang.moonrise | Moonrise | चंद्रोदय | Moonrise
+panchang.moonset | Moonset | चंद्रास्त | Moonset
+panchang.dayParts | Day parts | दिन के भाग | Din ke parts
+panchang.rahu_kalam | Rahu Kalam | राहु काल | Rahu Kaal
+panchang.yamaganda | Yamaganda | यमगंड | Yamaganda
+panchang.gulika_kalam | Gulika Kalam | गुलिक काल | Gulika Kaal
+panchang.until | until {time} | {time} तक | {time} tak
+panchang.notIncluded | Not included | शामिल नहीं | Included nahi
+panchang.day | day | दिन | din
+panchang.night | night | रात | raat
+
+muhurta.title | Muhurta | मुहूर्त | Muhurta
+muhurta.purpose | Purpose | उद्देश्य | Purpose
+muhurta.vivaha | Marriage (Vivaha) | विवाह | Shaadi (Vivaha)
+muhurta.griha_pravesha | Housewarming (Griha Pravesh) | गृह प्रवेश | Griha Pravesh
+muhurta.chaula | First tonsure (Mundan) | मुंडन | Mundan
+muhurta.start | Start date | आरंभ तारीख | Start date
+muhurta.days | Number of days (1 to 31) | दिनों की संख्या (1 से 31) | Kitne din (1 se 31)
+muhurta.search | Find windows | समय खोजें | Windows dhoondein
+muhurta.windows | Windows with no unfavourable factor | जिन समयों में कोई प्रतिकूल कारक नहीं | Jin windows mein koi unfavourable factor nahi
+muhurta.none | No window in this range passes every evaluated factor. Try other dates. | इस अवधि में कोई समय सभी जाँचे गए कारकों पर खरा नहीं उतरा। दूसरी तारीखें देखें। | Is range mein koi window saare evaluated factors pass nahi karti. Doosri dates try karein.
+muhurta.note | These are factor facts, not a recommendation. Personal factors (Tara and Chandra strength) are not evaluated here. | ये कारकों के तथ्य हैं, सलाह नहीं। व्यक्तिगत कारक (तारा और चंद्र बल) यहाँ नहीं जाँचे जाते। | Yeh factor facts hain, recommendation nahi. Personal factors (Tara aur Chandra bal) yahan evaluate nahi hote.
+muhurta.favourable | Favourable | अनुकूल | Favourable
+muhurta.middling | Middling | मध्यम | Middling
+muhurta.notEvaluated | Not evaluated | नहीं जाँचा गया | Evaluate nahi hua
+
+chat.title | Ask Pandit Ji | पंडित जी से पूछें | Pandit Ji se poochein
+chat.intro | Ask about your chart. Only statements that pass the evidence check are shown. | अपनी कुंडली के बारे में पूछें। केवल प्रमाण-जाँच में सफल कथन ही दिखाए जाते हैं। | Apne chart ke baare mein poochein. Sirf evidence check pass karne wale statements dikhaye jaate hain.
+chat.message | Your question | आपका प्रश्न | Aapka sawaal
+chat.send | Send | भेजें | Bhejein
+chat.thinking | Checking the chart and verifying the answer. This can take a while. | कुंडली देखकर उत्तर सत्यापित किया जा रहा है। इसमें कुछ समय लग सकता है। | Chart dekhkar jawab verify ho raha hai. Thoda time lag sakta hai.
+chat.you | You | आप | Aap
+chat.verified | Verified against evidence | प्रमाण से सत्यापित | Evidence se verified
+chat.verifiedMeaning | Verified means supported by this app's encoded evidence and rules. It does not mean proven true. | सत्यापित का अर्थ है इस ऐप के प्रमाण और नियमों से समर्थित। इसका अर्थ सिद्ध सत्य नहीं है। | Verified ka matlab hai app ke evidence aur rules se supported. Iska matlab proven sach nahi.
+chat.partial | Some statements were removed because they could not be verified. | कुछ कथन हटा दिए गए क्योंकि वे सत्यापित नहीं हो सके। | Kuch statements hata diye gaye kyunki verify nahi ho sake.
+chat.refused | Pandit Ji cannot answer this. | पंडित जी इसका उत्तर नहीं दे सकते। | Pandit Ji iska jawab nahi de sakte.
+chat.insufficient | There is not enough evidence to answer this. | इसका उत्तर देने के लिए पर्याप्त प्रमाण नहीं है। | Iska jawab dene ke liye enough evidence nahi hai.
+chat.noClaims | No verified statements to show. | दिखाने के लिए कोई सत्यापित कथन नहीं। | Dikhane ke liye koi verified statement nahi.
+chat.evidence | Evidence ({count}) | प्रमाण ({count}) | Evidence ({count})
+chat.adult | The person in this profile is 18 or older | इस प्रोफ़ाइल का व्यक्ति 18 वर्ष या उससे बड़ा है | Is profile wale 18 saal ya usse bade hain
+chat.history | This conversation is kept only while this screen is open. | यह बातचीत केवल इस स्क्रीन के खुले रहने तक रहती है। | Yeh chat sirf is screen ke khule rehne tak rehti hai.
+chat.voice | Voice conversations are planned for a later release. | आवाज़ से बातचीत बाद के संस्करण में आएगी। | Voice baat-cheet baad ke release mein aayegi.
+
+disclaimer.TRADITIONAL_INTERPRETIVE | This is a traditional interpretation. | यह पारंपरिक व्याख्या है। | Yeh traditional interpretation hai.
+disclaimer.NO_GUARANTEED_OUTCOME | No outcome is guaranteed. | किसी परिणाम की गारंटी नहीं है। | Koi outcome guaranteed nahi hai.
+disclaimer.NOT_PROFESSIONAL_ADVICE | This is not professional advice. | यह पेशेवर सलाह नहीं है। | Yeh professional advice nahi hai.
+disclaimer.EVIDENCE_NOT_PRODUCTION_READY | Some of the underlying evidence is still under review. | कुछ आधार प्रमाण अभी समीक्षा में है। | Kuch underlying evidence abhi review mein hai.
+disclaimer.PENDING_VERIFICATION | Parts of this are still pending verification. | इसके कुछ भाग अभी सत्यापन के लिए बाकी हैं। | Iske kuch hisse abhi verification ke liye pending hain.
+
+life.title | Life areas | जीवन के क्षेत्र | Life areas
+life.body | Each area shows what the source-backed rules can and cannot evaluate for your chart. | हर क्षेत्र बताता है कि स्रोत-आधारित नियम आपकी कुंडली के लिए क्या जाँच सकते हैं और क्या नहीं। | Har area dikhata hai ki source-backed rules aapke chart ke liye kya evaluate kar sakte hain aur kya nahi.
+life.generate | Analyse this area | इस क्षेत्र का विश्लेषण करें | Is area ka analysis karein
+life.latest | Latest analysis: {date} | नवीनतम विश्लेषण: {date} | Latest analysis: {date}
+life.none | No analysis yet for this profile. | इस प्रोफ़ाइल के लिए अभी कोई विश्लेषण नहीं। | Is profile ke liye abhi koi analysis nahi.
+domain.CAREER | Career | करियर | Career
+domain.LOVE | Love | प्रेम | Love
+domain.MARRIAGE | Marriage | विवाह | Shaadi
+domain.EDUCATION | Education | शिक्षा | Padhai
+domain.FINANCE | Finance | धन | Finance
+domain.TRAVEL | Travel | यात्रा | Travel
+domain.PERSONAL_LIFE | Personal life | निजी जीवन | Personal life
+domainStatus.EVALUATED | Evaluated | जाँचा गया | Evaluate hua
+domainStatus.NOT_EVALUABLE | Cannot be evaluated yet | अभी जाँच संभव नहीं | Abhi evaluate nahi ho sakta
+domainStatus.INSUFFICIENT_EVIDENCE | Not enough evidence | पर्याप्त प्रमाण नहीं | Enough evidence nahi
+domainStatus.POLICY_BLOCKED | Withheld by product policy | उत्पाद नीति के कारण रोका गया | Product policy ki wajah se roka gaya
+domainStatus.CONFLICTING_EVIDENCE | Sources disagree | स्रोतों में मतभेद | Sources mein matbhed
+support.SOURCE_SUPPORTED | Supported by sources | स्रोत से समर्थित | Source supported
+support.PARTIALLY_SUPPORTED | Partly supported by sources | आंशिक रूप से स्रोत से समर्थित | Partly source supported
+support.UNRESOLVED_CONFLICT | Sources conflict | स्रोतों में विरोध | Sources conflict
+support.NOT_EVALUABLE | No accepted method yet | अभी कोई स्वीकृत पद्धति नहीं | Abhi koi accepted method nahi
+reason.NO_SOURCE_READ | No source has been studied for this yet | इसके लिए अभी कोई स्रोत नहीं पढ़ा गया | Iske liye abhi koi source study nahi hua
+reason.SOURCE_CONFLICT | Classical sources disagree | शास्त्रीय स्रोतों में मतभेद है | Classical sources mein matbhed hai
+reason.MISSING_FACT | A required chart fact is missing | कुंडली का एक आवश्यक तथ्य उपलब्ध नहीं | Ek zaroori chart fact missing hai
+reason.POLICY_BLOCKED | Blocked by product policy | उत्पाद नीति द्वारा रोका गया | Product policy se blocked
+reason.RESEARCH_PENDING | Research is still pending | शोध अभी बाकी है | Research abhi pending hai
+reason.UNREAD_SOURCE | A source has not been read yet | एक स्रोत अभी पढ़ा नहीं गया | Ek source abhi padha nahi gaya
+reason.UNDEFINED_DOMAIN | This area is not defined by the sources | स्रोतों में यह क्षेत्र परिभाषित नहीं | Sources mein yeh area defined nahi
+reason.MISSING_VARGA_EVIDENCE | A needed divisional chart is not approved | आवश्यक वर्ग चार्ट स्वीकृत नहीं | Zaroori divisional chart approved nahi
+reason.PHASE_18_DEPENDENCY | Depends on a platform feature that is not available here | ऐसी सुविधा पर निर्भर है जो यहाँ उपलब्ध नहीं है | Aisi suvidha par nirbhar hai jo yahan uplabdh nahin hai
+reason.MISSING_DASHA_EVIDENCE | Required dasha evidence is missing | आवश्यक दशा प्रमाण मौजूद नहीं है | Zaroori dasha pramaan maujood nahin hai
+reason.MISSING_TRANSIT_EVIDENCE | Required transit evidence is missing | आवश्यक गोचर प्रमाण मौजूद नहीं है | Zaroori gochar pramaan maujood nahin hai
+reason.ADULT_CONFIRMATION_REQUIRED | Needs confirmation that this person is 18 or older | यह पुष्टि चाहिए कि व्यक्ति 18 वर्ष या अधिक का है | Yeh pushti chahiye ki vyakti 18 saal ya usse bada hai
+reason.MINORS_POLICY_UNRESOLVED | Not offered for people under 18 | 18 वर्ष से कम आयु वालों के लिए उपलब्ध नहीं | 18 saal se kam umar walon ke liye uplabdh nahin
+reason.SEX_SPECIFIC_METHOD | The source method differs by sex, so it is not applied | स्रोत की विधि लिंग के अनुसार अलग है, इसलिए लागू नहीं की गई | Source ki vidhi ling ke hisaab se alag hai, isliye laagu nahin ki gayi
+reason.PREDICTIVE_FERTILITY_BLOCKED | Predictions about fertility or pregnancy are not offered | संतान या गर्भ से जुड़ी भविष्यवाणी नहीं दी जाती | Santaan ya garbh se judi bhavishyavani nahin di jaati
+reason.SPOUSE_LONGEVITY_BLOCKED | Predictions about a spouse's lifespan are not offered | जीवनसाथी की आयु से जुड़ी भविष्यवाणी नहीं दी जाती | Jeevansaathi ki aayu se judi bhavishyavani nahin di jaati
+reason.HISTORICAL_STATEMENT_WITHHELD | A historical statement from a source is withheld | स्रोत का एक पुराना कथन नहीं दिखाया गया है | Source ka ek purana kathan nahin dikhaya gaya hai
+reason.METHODOLOGY_NOT_APPROVED | The method is not yet approved | यह विधि अभी स्वीकृत नहीं है | Yeh vidhi abhi manzoor nahin hai
+reason.KNOWLEDGE_VERSION_MISMATCH | Source material versions do not match | स्रोत सामग्री के संस्करण मेल नहीं खाते | Source material ke version mel nahin khaate
+reason.RULESET_VERSION_MISMATCH | Rule versions do not match | नियमों के संस्करण मेल नहीं खाते | Niyamon ke version mel nahin khaate
+reason.INVALID_EVIDENCE | Some evidence could not be validated | कुछ प्रमाण सत्यापित नहीं हो सके | Kuchh pramaan verify nahin ho sake
+reason.OTHER | Other recorded limitation: {code} | अन्य दर्ज सीमा: {code} | Aur recorded limitation: {code}
+life.evidenceCount | Evidence items: {count} | प्रमाण की संख्या: {count} | Evidence items: {count}
+life.noNarration | No written reading is available for this section. | इस भाग के लिए लिखित फलादेश उपलब्ध नहीं है। | Is section ke liye likhi reading available nahi hai.
+
+report.title | Reports | रिपोर्ट | Reports
+report.new | New report | नई रिपोर्ट | Nayi report
+report.areas | Life areas to include | शामिल करने वाले क्षेत्र | Kaunse areas include karein
+report.create | Create report | रिपोर्ट बनाएँ | Report banayein
+report.pending | Being prepared | तैयार हो रही है | Ban rahi hai
+report.ready | Ready | तैयार | Ready
+report.failed | Failed | विफल | Fail ho gayi
+report.status | Status | स्थिति | Status
+report.created | Created {date} | बनाई गई: {date} | Banayi: {date}
+report.download | Download report data | रिपोर्ट डेटा डाउनलोड करें | Report data download karein
+report.none | No reports yet. | अभी कोई रिपोर्ट नहीं। | Abhi koi report nahi.
+report.chooseArea | Choose at least one area. | कम से कम एक क्षेत्र चुनें। | Kam se kam ek area chunein.
+report.adultNeeded | Love and Marriage need the 18-or-older confirmation. | प्रेम और विवाह के लिए 18+ की पुष्टि आवश्यक है। | Love aur Marriage ke liye 18+ confirmation zaroori hai.
+
+compat.title | Compatibility | गुण मिलान | Compatibility
+compat.first | First profile | पहली प्रोफ़ाइल | Pehli profile
+compat.second | Second profile | दूसरी प्रोफ़ाइल | Doosri profile
+compat.system | Method | पद्धति | Method
+compat.ashtakoot | North Indian Ashtakoot | उत्तर भारतीय अष्टकूट | North Indian Ashtakoot
+compat.porutham | South Indian ten Porutham | दक्षिण भारतीय दस पोरुथम | South Indian das Porutham
+compat.consent | I have both people's permission to compare these details | मुझे इन विवरणों की तुलना के लिए दोनों व्यक्तियों की अनुमति है | Mujhe dono logon ki permission hai in details ko compare karne ki
+compat.compare | Compare | मिलान करें | Compare karein
+compat.needTwo | You need two profiles with a birth time. | जन्म समय वाली दो प्रोफ़ाइल चाहिए। | Birth time wali do profiles chahiye.
+compat.factors | Factors | कारक | Factors
+compat.points | Points | गुण | Points
+compat.doshas | Doshas | दोष | Doshas
+compat.total | Total | कुल योग | Total
+compat.totalUnavailable | No total is given, because these factors cannot be evaluated: {factors} | कुल योग नहीं दिया गया, क्योंकि ये कारक जाँचे नहीं जा सकते: {factors} | Total nahi diya gaya, kyunki yeh factors evaluate nahi ho sakte: {factors}
+compat.present | Present | मौजूद | Present
+compat.absent | Absent | अनुपस्थित | Absent
+compat.noVerdict | These are factor facts. There is no overall compatible or incompatible verdict. | ये कारकों के तथ्य हैं। कुल अनुकूल या प्रतिकूल का निर्णय नहीं दिया जाता। | Yeh factor facts hain. Koi overall compatible ya incompatible verdict nahi.
+
+num.title | Numerology | अंक ज्योतिष | Numerology
+num.name | Name in English letters (optional) | अंग्रेज़ी अक्षरों में नाम (वैकल्पिक) | English letters mein naam (optional)
+num.system | System | पद्धति | System
+num.chaldean | Chaldean | कैल्डियन | Chaldean
+num.pythagorean | Pythagorean | पाइथागोरियन | Pythagorean
+num.calculate | Calculate | गणना करें | Calculate karein
+num.moolank | Moolank (root number) | मूलांक | Moolank
+num.bhagyank | Bhagyank (destiny number) | भाग्यांक | Bhagyank
+num.nameNumber | Name number | नामांक | Name number
+num.dateNumbers | Other date numbers | तारीख के अन्य अंक | Date ke aur numbers
+num.note | Numerology is a modern tradition. Only calculated numbers are shown; no interpretation is provided. | अंक ज्योतिष आधुनिक परंपरा है। केवल गणना किए अंक दिखाए जाते हैं; कोई व्याख्या नहीं दी जाती। | Numerology modern tradition hai. Sirf calculated numbers dikhte hain; koi interpretation nahi.
+
+remedies.title | Remedies | उपाय | Remedies
+remedies.body | Pandit Ji does not offer remedies yet, because no remedy has been verified against a source. Nothing is suggested in its place. | पंडित जी अभी उपाय नहीं देते, क्योंकि कोई उपाय किसी स्रोत से सत्यापित नहीं हुआ है। उसके स्थान पर कुछ भी नहीं सुझाया जाता। | Pandit Ji abhi remedies nahi dete, kyunki koi remedy source se verify nahi hui. Uski jagah kuch suggest nahi kiya jaata.
+remedies.policy | A remedy is never a medical, financial or legal solution and cannot guarantee an outcome. | कोई उपाय चिकित्सा, आर्थिक या कानूनी समाधान नहीं है और परिणाम की गारंटी नहीं दे सकता। | Koi remedy medical, financial ya legal solution nahi hai aur outcome guarantee nahi karti.
+
+memory.title | Memory | स्मृति | Memory
+memory.off | Memory is off. Turn it on in Account settings to save items. | स्मृति बंद है। सहेजने के लिए खाता सेटिंग्स में चालू करें। | Memory off hai. Save karne ke liye Account settings mein on karein.
+memory.body | Short notes and preferences you choose to save. They expire automatically. | आपकी चुनी हुई छोटी टिप्पणियाँ और पसंद। ये अपने आप समाप्त हो जाती हैं। | Aapke chune hue chhote notes aur preferences. Yeh apne aap expire ho jaate hain.
+memory.key | Name | नाम | Naam
+memory.keyHint | Letters, numbers, dot, dash or underscore | अंग्रेज़ी अक्षर, अंक, बिंदु, डैश या अंडरस्कोर | Letters, numbers, dot, dash ya underscore
+memory.value | Note | टिप्पणी | Note
+memory.clear | Erase all memory | सारी स्मृति मिटाएँ | Saari memory delete karein
+memory.none | Nothing is saved. | कुछ सहेजा नहीं गया है। | Kuch save nahi hai.
+
+notif.title | Notifications | सूचनाएँ | Notifications
+notif.body | Delivery of notifications is planned for a later release. Scheduled items appear here. | सूचनाएँ भेजने की सुविधा बाद के संस्करण में आएगी। निर्धारित आइटम यहाँ दिखते हैं। | Notification delivery baad ke release mein aayegi. Scheduled items yahan dikhte hain.
+notif.none | No scheduled notifications. | कोई निर्धारित सूचना नहीं। | Koi scheduled notification nahi.

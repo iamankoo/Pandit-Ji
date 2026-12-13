@@ -38,7 +38,7 @@
       "serviceAccountsEnabled": false,
       "redirectUris": ["http://localhost:3000/*", "pandit-ji://auth/callback"],
       "webOrigins": ["http://localhost:3000"],
-      "attributes": { "pkce.code.challenge.method": "S256" },
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "+" },
       "protocolMappers": [
         {
           "name": "pandit-server-audience",

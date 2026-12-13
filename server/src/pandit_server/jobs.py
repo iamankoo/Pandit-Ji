@@ -49,6 +49,11 @@ def configure_celery(settings: Settings) -> None:
     )
 
 
+# Both processes that import this module (the API, which publishes jobs, and the Celery worker)
+# need the broker before the first task: without this, Celery falls back to AMQP on localhost.
+configure_celery(Settings())
+
+
 def set_container(container: Container) -> None:
     global _container
     _container = container

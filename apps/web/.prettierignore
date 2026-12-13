@@ -1,3 +1,5 @@
 .next/
 node_modules/
 coverage/
+lib/i18n/messages.json
+next-env.d.ts

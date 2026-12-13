@@ -2276,3 +2276,30 @@ Other limitations: payments are not implemented; chat history is only what the c
 Remaining for later phases: Phase 20 (voice, speech-to-text and text-to-speech, personalization, daily insights, notification delivery); Phase 21 (real-model validation, large-scale and field validation).
 
 Exact next stopping point: the owner reviews the apps and decides on closing Phase 19. Do not start Phase 20.
+
+## 58. Handoff (2026-12-13, end of day) - start here
+
+**Where things stand.** Phase 19 (web and mobile apps) is implemented, pushed to `main` and green in CI (run `49138944548` on `eac449f`, 20 of 20 jobs). It is **not closed**: the owner has not yet reviewed it. Phase 20 has not started. The full record is in section 57.
+
+**Done today.** Built both apps and connected them to the backend; added the Muhurta search endpoint; ran the backend in a GitHub Codespace; fixed the CI environment (Flutter 3.41.6, Java 17, a pinned OpenCV); tested on the owner's Android phone and fixed what it showed; applied the artwork in `assets/` (icon, navy and gold theme, splash, tiled home screen) to the mobile and web apps.
+
+**Start next session with** the owner's feedback after looking at the app: the launcher icon, the splash screen and the screens themselves.
+
+**Open items, all waiting on the owner.**
+1. Review of the design. The mock-up's four tabs (Home, Chat, Reports, Profile) were not adopted; five tabs remain.
+2. Confirm Hinglish as an interface language (`docs/ASTROLOGY_STANDARDS.md` lists English and Hindi), then amend that document.
+3. Two Phase 13 palm integration tests depend on the OpenCV version and machine; decide whether to fix them (the version is pinned in CI meanwhile).
+4. iOS has only been built, never run. Chat answers and report text are untested (no language model). Release signing, deployment and payments are not done; legal text needs review.
+
+**How to run it again.** Attach the phone with USB debugging on. Then:
+
+```
+gh codespace ssh -c pandit-phase19-g45v5jxp9g963wvqp -- "cd /workspaces/Pandit-Ji && bash scripts/codespace/services.sh start"
+gh codespace ports forward 8000:8000 8081:8081 -c pandit-phase19-g45v5jxp9g963wvqp   # keep running
+adb reverse tcp:8000 tcp:8000
+adb reverse tcp:8081 tcp:8081
+cd apps/mobile && flutter build apk --debug --target-platform android-arm64 && adb install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+Sign in with the local realm's test user (`infrastructure/keycloak/pandit-ji-realm.json`). The Codespace's copy of the repository is behind `main`; only the backend runs there, so update it before changing backend code. Do not use an Android emulator or Docker on the laptop.
+

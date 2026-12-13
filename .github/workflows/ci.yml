@@ -207,6 +207,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: later releases deprecate package:flutter/material.dart.
+          flutter-version: "3.41.6"
 
       - name: Install dependencies
         working-directory: apps/mobile
@@ -237,6 +239,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: later releases deprecate package:flutter/material.dart.
+          flutter-version: "3.41.6"
 
       - name: Install dependencies
         working-directory: apps/mobile
